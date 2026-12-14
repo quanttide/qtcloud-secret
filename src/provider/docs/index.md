@@ -53,7 +53,7 @@ Base path：`/secrets`。全部端点经 JWT 验签中间件（无版本前缀�
 | GET | `/export` | 导出全部密文信封（NDJSON 流式，离线备份/迁移） | 200 NDJSON |
 | PUT | `/secrets/{id}` | 更新（覆盖写，id 须与路径一致） | 200 {id, updatedAt} |
 | DELETE | `/secrets/{id}` | 删除（OSS delete marker 兜底恢复） | 204 |
-| GET | `/health` | 健康检查 | 200 |
+| GET | `/healthz` | 健康检查 | 200 |
 
 > `export` 为字面量路径，匹配优先于 `{id}` 通配。
 

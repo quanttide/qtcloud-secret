@@ -43,11 +43,11 @@ func New(verifier *auth.Verifier, store storage.Store, masterKey []byte, allowed
 	return &Handler{verifier: verifier, store: store, masterKey: masterKey, allowedOrigins: allowedOrigins}
 }
 
-// Routes 注册路由（Go 1.22+ 方法路由）；secrets 端点经 JWT 验签中间件，/health 免鉴权（探活用）。
+// Routes 注册路由（Go 1.22+ 方法路由）；secrets 端点经 JWT 验签中间件，/healthz 免鉴权（探活用）。
 // CORS 中间件在最外层：OPTIONS 预检直接放行（不经过 JWT）。
 func (h *Handler) Routes() http.Handler {
 	mux := http.NewServeMux()
-	mux.HandleFunc("GET /health", func(w http.ResponseWriter, _ *http.Request) {
+	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(http.StatusOK)
 	})
 

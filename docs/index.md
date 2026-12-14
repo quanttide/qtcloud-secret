@@ -101,7 +101,7 @@ lib/
 | `GET /secrets/{id}` | 读取单个条目（明文） |
 | `GET /export` | 导出全部条目明文（NDJSON，离线备份） |
 | `DELETE /secrets/{id}` | 删除 |
-| `GET /health` | 服务可用性检查 |
+| `GET /healthz` | 服务可用性检查 |
 
 认证：`Authorization: Bearer <JWT>`（qtcloud-auth 签发，HS256 共享 JWT_SECRET，见 provider docs）。
 

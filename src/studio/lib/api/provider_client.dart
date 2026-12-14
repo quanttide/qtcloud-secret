@@ -1,7 +1,7 @@
 // provider API 客户端：机密条目的明文 CRUD 与导出（服务端加密方案）。
 //
 // 端点约定（src/provider/docs/index.md）：
-//   GET/POST /secrets、GET/PUT/DELETE /secrets/{id}、GET /export、GET /health
+//   GET/POST /secrets、GET/PUT/DELETE /secrets/{id}、GET /export、GET /healthz
 // 认证：Authorization: Bearer <JWT>（qtcloud-auth 签发，见 auth/session.dart）。
 // 服务端可信：secret 为明文交互，落盘由服务端 MASTER_KEY 加密。
 import 'dart:convert';
@@ -84,7 +84,7 @@ class ProviderClient {
 
   /// 健康检查。
   Future<bool> health() async {
-    final resp = await _client.get(Uri.parse('$baseUrl/health'));
+    final resp = await _client.get(Uri.parse('$baseUrl/healthz'));
     return resp.statusCode == 200;
   }
 
